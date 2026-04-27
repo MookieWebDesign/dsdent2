@@ -1,0 +1,2355 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="DS Dent - Uw betrouwbare tandarts in Gent. Moderne tandheelkunde met een persoonlijke aanpak, angstvrije behandelingen en hoogwaardige zorg voor de hele familie.">
+<title>DS Dent | Tandartspraktijk Gent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy-900: #deeaf8;
+    --navy-800: #e8f2fb;
+    --navy-700: #d4e6f6;
+    --navy-600: #c0d9f2;
+    --navy-500: #aacbec;
+    --navy-400: #90b9e4;
+    --navy-300: #6fa3d8;
+    --navy-200: #4a85c4;
+    --navy-100: #2a64a8;
+    --navy-50:  #1a4880;
+    --teal: #1a7fa8;
+    --teal-light: #2596c4;
+    --teal-glow: rgba(26,127,168,0.12);
+    --teal-border: rgba(26,127,168,0.25);
+    --gold: #8a6a2e;
+    --gold-light: #a07c3a;
+    --white: #0d2a4a;
+    --white-90: rgba(13,42,74,0.9);
+    --white-70: rgba(13,42,74,0.65);
+    --white-40: rgba(13,42,74,0.4);
+    --white-15: rgba(13,42,74,0.12);
+    --white-08: rgba(13,42,74,0.08);
+    --white-04: rgba(13,42,74,0.04);
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+    --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--navy-900);
+    color: var(--white-90);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--navy-800); }
+  ::-webkit-scrollbar-thumb { background: var(--navy-400); border-radius: 3px; }
+
+  /* ── REVEAL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 1.25rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: var(--transition);
+    background: transparent;
+  }
+  nav.scrolled {
+    background: rgba(220,235,250,0.94);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--white-08);
+    padding: 0.875rem 2rem;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 500;
+    color: var(--navy-50);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+  }
+  .nav-logo span { color: var(--teal); }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--white-70);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-cta {
+    background: var(--teal);
+    color: #fff !important;
+    font-weight: 500 !important;
+    padding: 0.6rem 1.4rem;
+    border-radius: 2rem;
+    transition: var(--transition) !important;
+  }
+  .nav-cta:hover {
+    background: var(--teal-light) !important;
+    color: #fff !important;
+    box-shadow: 0 0 24px rgba(26,127,168,0.3);
+  }
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: var(--transition);
+  }
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(212,230,246,0.98);
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-size: 1.5rem;
+    color: var(--white-90);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--teal); }
+  .mobile-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    background: none;
+    border: none;
+    color: var(--white);
+    font-size: 2rem;
+    cursor: pointer;
+  }
+
+  /* ── SECTIONS SHARED ── */
+  section { position: relative; }
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  .section-tag {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--navy-50);
+    margin-bottom: 1.25rem;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--teal);
+  }
+  .section-subtitle {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--white-70);
+    max-width: 560px;
+    line-height: 1.75;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 0 5rem;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(26,127,168,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 20% 80%, rgba(160,203,236,0.35) 0%, transparent 60%),
+      linear-gradient(160deg, var(--navy-800) 0%, var(--navy-700) 40%, var(--navy-600) 100%);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal);
+    background: rgba(126,201,195,0.1);
+    border: 1px solid var(--teal-border);
+    padding: 0.45rem 1rem;
+    border-radius: 2rem;
+    margin-bottom: 2rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--teal);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.75); }
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 4.5vw, 4.2rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--navy-50);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--teal);
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--white-70);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+  }
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--teal);
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.875rem 2rem;
+    border-radius: 3rem;
+    text-decoration: none;
+    transition: var(--transition);
+    box-shadow: 0 0 0 0 rgba(26,127,168,0);
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary:hover {
+    background: var(--teal-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(26,127,168,0.3);
+    color: #ffffff;
+  }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: var(--white-90);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 400;
+    padding: 0.875rem 2rem;
+    border-radius: 3rem;
+    text-decoration: none;
+    border: 1px solid var(--white-15);
+    transition: var(--transition);
+    cursor: pointer;
+  }
+  .btn-secondary:hover {
+    border-color: var(--teal-border);
+    color: var(--teal-light);
+    background: var(--teal-glow);
+  }
+
+  /* Hero right side */
+  .hero-visual {
+    position: relative;
+  }
+  .hero-card-main {
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--white-08);
+    border-radius: 24px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-card-main::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 30%;
+    right: 30%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--teal-border), transparent);
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    color: var(--teal);
+    background: rgba(126,201,195,0.1);
+    border: 1px solid var(--teal-border);
+    padding: 0.35rem 0.8rem;
+    border-radius: 2rem;
+    margin-bottom: 1.5rem;
+  }
+  .trust-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .trust-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    color: var(--white-70);
+  }
+  .trust-check {
+    width: 22px;
+    height: 22px;
+    background: rgba(126,201,195,0.15);
+    border: 1px solid var(--teal-border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    color: var(--teal);
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--white-08);
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--teal-light);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--white-40);
+    letter-spacing: 0.05em;
+  }
+
+  /* Floating cards */
+  .float-card {
+    position: absolute;
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--white-08);
+    border-radius: 16px;
+    padding: 1rem 1.25rem;
+    animation: float 6s ease-in-out infinite;
+  }
+  .float-card-1 {
+    top: -1.5rem;
+    right: -1.5rem;
+    animation-delay: 0s;
+  }
+  .float-card-2 {
+    bottom: -1.5rem;
+    left: -1.5rem;
+    animation-delay: 3s;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .float-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 2px; }
+  .float-label { font-size: 0.75rem; color: var(--white-70); margin-top: 0.25rem; }
+  .float-num {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: var(--teal-light);
+    font-weight: 500;
+  }
+
+  /* ── ABOUT ── */
+  #over-ons {
+    padding: 7rem 0;
+    background: linear-gradient(180deg, var(--navy-700) 0%, var(--navy-800) 100%);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .about-image-wrap {
+    position: relative;
+  }
+  .about-image-block {
+    background: linear-gradient(135deg, var(--navy-600) 0%, var(--navy-500) 100%);
+    border-radius: 24px;
+    aspect-ratio: 4/5;
+    max-width: 440px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--white-08);
+  }
+  .about-image-block::before {
+    content: '+';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 10rem;
+    color: rgba(126,201,195,0.06);
+    font-weight: 300;
+    letter-spacing: -0.05em;
+  }
+  .clinic-icon-wrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .clinic-icon {
+    width: 80px;
+    height: 80px;
+    opacity: 0.18;
+  }
+  .about-accent {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1.5rem;
+    background: var(--teal);
+    color: var(--navy-900);
+    border-radius: 16px;
+    padding: 1.25rem 1.75rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1.4;
+    max-width: 180px;
+    box-shadow: 0 20px 60px rgba(126,201,195,0.25);
+  }
+  .about-accent strong {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 400;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  .values-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+  .value-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: var(--white-04);
+    border-radius: 12px;
+    border: 1px solid var(--white-08);
+    transition: var(--transition);
+  }
+  .value-item:hover {
+    background: rgba(126,201,195,0.05);
+    border-color: var(--teal-border);
+    transform: translateX(6px);
+  }
+  .value-icon {
+    font-size: 1.1rem;
+    color: var(--teal);
+    min-width: 24px;
+    text-align: center;
+    margin-top: 2px;
+  }
+  .value-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 0.2rem;
+  }
+  .value-desc { font-size: 0.85rem; color: var(--white-70); }
+
+  /* Team */
+  #team {
+    padding: 5rem 0 7rem;
+    background: linear-gradient(180deg, var(--navy-800) 0%, var(--navy-900) 100%);
+  }
+  .team-header { text-align: center; margin-bottom: 4rem; }
+  .team-header .section-subtitle { margin: 0 auto; }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  .team-card {
+    background: var(--white-04);
+    border: 1px solid var(--white-08);
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+  .team-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--teal), transparent);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+  }
+  .team-card:hover::before { transform: scaleX(1); }
+  .team-card:hover {
+    border-color: var(--teal-border);
+    background: rgba(126,201,195,0.04);
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+  }
+  .team-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy-400), var(--navy-300));
+    border: 2px solid var(--teal-border);
+    margin: 0 auto 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--teal-light);
+  }
+  .team-name {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+  .team-role {
+    font-size: 0.78rem;
+    color: var(--teal);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .team-desc { font-size: 0.82rem; color: var(--white-70); line-height: 1.6; }
+
+  /* ── TREATMENTS ── */
+  #behandelingen {
+    padding: 7rem 0;
+    background: linear-gradient(180deg, var(--navy-900) 0%, var(--navy-700) 50%, var(--navy-900) 100%);
+  }
+  .treatments-header { text-align: center; margin-bottom: 4rem; }
+  .treatments-header .section-subtitle { margin: 0 auto; }
+  .treatments-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .treatment-card {
+    background: var(--white-04);
+    border: 1px solid var(--white-08);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+  .treatment-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(126,201,195,0.08), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .treatment-card:hover::after { opacity: 1; }
+  .treatment-card:hover {
+    border-color: var(--teal-border);
+    transform: translateY(-8px);
+    box-shadow: 0 32px 80px rgba(0,0,0,0.4);
+  }
+  .treatment-icon-wrap {
+    width: 56px;
+    height: 56px;
+    background: rgba(126,201,195,0.1);
+    border: 1px solid var(--teal-border);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    transition: var(--transition);
+    position: relative;
+    z-index: 1;
+  }
+  .treatment-card:hover .treatment-icon-wrap {
+    background: rgba(126,201,195,0.2);
+    box-shadow: 0 0 24px rgba(126,201,195,0.2);
+  }
+  .t-icon {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: var(--teal);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .treatment-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+    position: relative;
+    z-index: 1;
+  }
+  .treatment-desc {
+    font-size: 0.87rem;
+    color: var(--white-70);
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── WHY ── */
+  #waarom {
+    padding: 7rem 0;
+    background: linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 100%);
+  }
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .why-content .section-subtitle { max-width: 440px; }
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+  .benefit-card {
+    background: var(--white-04);
+    border: 1px solid var(--white-08);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: var(--transition);
+  }
+  .benefit-card:hover {
+    background: rgba(126,201,195,0.06);
+    border-color: var(--teal-border);
+    transform: translateY(-4px);
+  }
+  .benefit-check {
+    width: 32px;
+    height: 32px;
+    background: rgba(126,201,195,0.12);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--teal);
+  }
+  .benefit-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 0.25rem;
+  }
+  .benefit-desc { font-size: 0.8rem; color: var(--white-70); line-height: 1.5; }
+
+  /* Big feature right */
+  .why-visual {
+    background: linear-gradient(135deg, var(--navy-600) 0%, var(--navy-500) 100%);
+    border-radius: 24px;
+    padding: 3rem;
+    border: 1px solid var(--white-08);
+    position: relative;
+    overflow: hidden;
+  }
+  .why-visual::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 240px;
+    height: 240px;
+    background: radial-gradient(circle, rgba(26,127,168,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .why-stat-row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--white-08);
+  }
+  .why-stat-row:last-child { border-bottom: none; }
+  .why-stat-num {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--teal-light);
+    min-width: 80px;
+  }
+  .why-stat-label {
+    font-size: 0.88rem;
+    color: var(--white-70);
+    line-height: 1.5;
+  }
+  .why-bar {
+    flex: 1;
+    height: 3px;
+    background: var(--white-08);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .why-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--teal-light));
+    border-radius: 2px;
+    animation: growBar 2s ease-out forwards;
+    width: 0;
+  }
+  @keyframes growBar {
+    to { width: var(--w); }
+  }
+
+  /* ── ANGST ── */
+  #angst {
+    padding: 7rem 0;
+    background: linear-gradient(135deg, var(--navy-800) 0%, var(--navy-700) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  #angst::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    left: -100px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(26,127,168,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .angst-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .angst-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 2.5rem;
+    position: relative;
+  }
+  .angst-steps::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 40px;
+    bottom: 40px;
+    width: 1px;
+    background: linear-gradient(180deg, var(--teal-border), transparent);
+  }
+  .angst-step {
+    display: flex;
+    gap: 1.25rem;
+    padding-bottom: 1.75rem;
+  }
+  .angst-step:last-child { padding-bottom: 0; }
+  .step-num {
+    width: 40px;
+    height: 40px;
+    background: rgba(126,201,195,0.1);
+    border: 1px solid var(--teal-border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--teal);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .step-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+    padding-top: 0.6rem;
+  }
+  .step-desc { font-size: 0.85rem; color: var(--white-70); line-height: 1.6; }
+  .angst-visual {
+    background: var(--white-04);
+    border: 1px solid var(--white-08);
+    border-radius: 24px;
+    padding: 3rem;
+    text-align: center;
+    position: relative;
+  }
+  .angst-quote {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-style: italic;
+    color: var(--white-90);
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+  }
+  .angst-quote::before {
+    content: '"';
+    font-size: 4rem;
+    color: var(--teal-border);
+    font-family: var(--font-display);
+    line-height: 1;
+    display: block;
+    margin-bottom: -1rem;
+  }
+  .angst-author { font-size: 0.82rem; color: var(--white-40); }
+
+  /* ── TESTIMONIALS ── */
+  #ervaringen {
+    padding: 7rem 0;
+    background: linear-gradient(180deg, var(--navy-700) 0%, var(--navy-900) 100%);
+  }
+  .testimonials-header { text-align: center; margin-bottom: 4rem; }
+  .testimonials-header .section-subtitle { margin: 0 auto; }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .testimonials-row2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .testimonial-card {
+    background: var(--white-04);
+    border: 1px solid var(--white-08);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: var(--transition);
+    position: relative;
+  }
+  .testimonial-card:hover {
+    border-color: var(--teal-border);
+    background: rgba(126,201,195,0.04);
+    transform: translateY(-4px);
+  }
+  .tc-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 1rem; letter-spacing: 2px; }
+  .tc-text {
+    font-size: 0.92rem;
+    color: var(--white-70);
+    line-height: 1.75;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+  .tc-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .tc-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy-400), var(--navy-200));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--teal-light);
+    flex-shrink: 0;
+  }
+  .tc-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--white);
+  }
+  .tc-meta { font-size: 0.72rem; color: var(--white-40); }
+  .google-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding: 1.25rem 2rem;
+    background: var(--white-04);
+    border: 1px solid var(--white-08);
+    border-radius: 12px;
+    max-width: 360px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .google-g {
+    width: 32px;
+    height: 32px;
+    background: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #4285F4;
+  }
+  .google-text { font-size: 0.85rem; color: var(--white-70); }
+  .google-rating {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--white);
+  }
+
+  /* ── BEFORE AFTER ── */
+  #transformatie {
+    padding: 7rem 0;
+    background: linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 100%);
+  }
+  .transform-header { text-align: center; margin-bottom: 4rem; }
+  .transform-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .transform-card {
+    background: var(--white-04);
+    border: 1px solid var(--white-08);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: var(--transition);
+  }
+  .transform-card:hover {
+    border-color: var(--teal-border);
+    transform: translateY(-6px);
+  }
+  .transform-visual {
+    height: 180px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    position: relative;
+  }
+  .before-side {
+    background: linear-gradient(135deg, var(--navy-600), var(--navy-500));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .after-side {
+    background: linear-gradient(135deg, var(--navy-400), rgba(126,201,195,0.2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ba-label {
+    position: absolute;
+    bottom: 8px;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--white-40);
+  }
+  .ba-divider {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--teal-border);
+    z-index: 2;
+  }
+  .ba-icon {
+    font-size: 2.5rem;
+    opacity: 0.3;
+  }
+  .ba-icon-after {
+    font-size: 2.5rem;
+    opacity: 0.7;
+  }
+  .transform-info {
+    padding: 1.5rem;
+  }
+  .transform-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+  .transform-sub { font-size: 0.82rem; color: var(--white-70); }
+
+  /* ── CTA BLOCK ── */
+  #afspraak-cta {
+    padding: 7rem 0;
+    background: linear-gradient(135deg, var(--navy-600) 0%, var(--navy-500) 50%, var(--navy-700) 100%);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #afspraak-cta::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(26,127,168,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .cta-wrap { position: relative; z-index: 1; }
+  .cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4vw, 3.8rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--white);
+    margin-bottom: 1.25rem;
+  }
+  .cta-title em { font-style: italic; color: var(--teal-light); }
+  .cta-sub {
+    font-size: 1.05rem;
+    color: var(--white-70);
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-glow {
+    box-shadow: 0 0 40px rgba(126,201,195,0.3);
+  }
+  .btn-glow:hover {
+    box-shadow: 0 0 60px rgba(126,201,195,0.5) !important;
+  }
+
+  /* ── FAQ ── */
+  #faq {
+    padding: 7rem 0;
+    background: linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 100%);
+  }
+  .faq-header { text-align: center; margin-bottom: 4rem; }
+  .faq-list {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .faq-item {
+    background: var(--white-04);
+    border: 1px solid var(--white-08);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .faq-item:has(.faq-toggle:checked) {
+    border-color: var(--teal-border);
+  }
+  .faq-toggle { display: none; }
+  .faq-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--white-90);
+    gap: 1rem;
+    transition: color 0.25s;
+  }
+  .faq-label:hover { color: var(--teal-light); }
+  .faq-icon {
+    width: 24px;
+    height: 24px;
+    background: var(--white-08);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.1rem;
+    color: var(--teal);
+    transition: transform 0.3s, background 0.3s;
+  }
+  .faq-toggle:checked ~ .faq-label .faq-icon {
+    transform: rotate(45deg);
+    background: rgba(126,201,195,0.15);
+  }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+  }
+  .faq-toggle:checked ~ .faq-answer {
+    max-height: 300px;
+  }
+  .faq-answer p {
+    padding: 0 1.5rem 1.25rem;
+    font-size: 0.88rem;
+    color: var(--white-70);
+    line-height: 1.75;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    padding: 7rem 0;
+    background: linear-gradient(180deg, var(--navy-800) 0%, var(--navy-900) 100%);
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 4rem;
+  }
+  .contact-info-block {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .contact-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(126,201,195,0.1);
+    border: 1px solid var(--teal-border);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--teal);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .contact-detail-title {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.3rem;
+  }
+  .contact-detail-body {
+    font-size: 0.9rem;
+    color: var(--white-70);
+    line-height: 1.6;
+  }
+  .contact-detail-body a {
+    color: var(--white-70);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-detail-body a:hover { color: var(--teal-light); }
+  .hours-table { width: 100%; font-size: 0.85rem; }
+  .hours-table tr td { padding: 0.25rem 0; color: var(--white-70); }
+  .hours-table tr td:first-child { font-weight: 500; color: var(--white-90); width: 100px; }
+  .map-placeholder {
+    background: var(--white-04);
+    border: 1px solid var(--white-08);
+    border-radius: 16px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .map-placeholder:hover { border-color: var(--teal-border); }
+  .map-placeholder-text {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  .map-icon { font-size: 2rem; margin-bottom: 0.5rem; display: block; }
+  .map-label { font-size: 0.85rem; color: var(--white-70); }
+  .map-link { font-size: 0.78rem; color: var(--teal); margin-top: 0.25rem; }
+  .map-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--navy-600) 0%, var(--navy-500) 100%);
+    opacity: 0.5;
+  }
+
+  /* Contact form */
+  .contact-form {
+    background: var(--white-04);
+    border: 1px solid var(--white-08);
+    border-radius: 20px;
+    padding: 2.5rem;
+  }
+  .form-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .form-subtitle { font-size: 0.85rem; color: var(--white-70); margin-bottom: 2rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--white-40);
+    margin-bottom: 0.5rem;
+  }
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    background: var(--white-08);
+    border: 1px solid var(--white-15);
+    border-radius: 10px;
+    padding: 0.875rem 1rem;
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    outline: none;
+    transition: var(--transition);
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: var(--white-40); }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: var(--teal-border);
+    background: rgba(126,201,195,0.05);
+    box-shadow: 0 0 0 3px rgba(126,201,195,0.1);
+  }
+  .form-group textarea { min-height: 120px; resize: vertical; }
+  .btn-submit {
+    width: 100%;
+    background: var(--teal);
+    color: var(--navy-900);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 1rem;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    letter-spacing: 0.05em;
+  }
+  .btn-submit:hover {
+    background: var(--teal-light);
+    box-shadow: 0 8px 32px rgba(126,201,195,0.3);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy-900);
+    border-top: 1px solid var(--white-08);
+    padding: 4rem 0 2rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .footer-brand {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+  .footer-brand span { color: var(--teal); }
+  .footer-tagline {
+    font-size: 0.83rem;
+    color: var(--white-40);
+    line-height: 1.6;
+    max-width: 260px;
+  }
+  .footer-socials {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .social-btn {
+    width: 36px;
+    height: 36px;
+    background: var(--white-08);
+    border: 1px solid var(--white-08);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white-40);
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: var(--transition);
+  }
+  .social-btn:hover {
+    background: rgba(126,201,195,0.1);
+    border-color: var(--teal-border);
+    color: var(--teal);
+  }
+  .footer-col-title {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white-40);
+    margin-bottom: 1.25rem;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-links a {
+    font-size: 0.85rem;
+    color: var(--white-70);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--teal-light); }
+  .footer-bottom {
+    border-top: 1px solid var(--white-08);
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .footer-copy {
+    font-size: 0.78rem;
+    color: var(--white-40);
+  }
+  .footer-trust {
+    font-size: 0.75rem;
+    color: var(--teal);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  /* ── BOOKING FLOAT ── */
+  .float-book {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    background: var(--teal);
+    color: var(--navy-900);
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 0.75rem 1.25rem;
+    border-radius: 3rem;
+    text-decoration: none;
+    box-shadow: 0 8px 30px rgba(126,201,195,0.35);
+    transition: var(--transition);
+    animation: floatPulse 3s ease-in-out infinite;
+  }
+  .float-book:hover {
+    background: var(--teal-light);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px rgba(126,201,195,0.5);
+  }
+  @keyframes floatPulse {
+    0%, 100% { box-shadow: 0 8px 30px rgba(126,201,195,0.35); }
+    50% { box-shadow: 0 8px 40px rgba(126,201,195,0.55); }
+  }
+  .float-book svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  /* ── SCROLL GRADIENT DIVIDERS ── */
+  .wave-divider {
+    width: 100%;
+    height: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-visual { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-image-wrap { display: none; }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+    .treatments-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-grid { grid-template-columns: 1fr; }
+    .angst-grid { grid-template-columns: 1fr; }
+    .transform-cards { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+  }
+  @media (max-width: 640px) {
+    .team-grid { grid-template-columns: 1fr; }
+    .treatments-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .testimonials-row2 { grid-template-columns: 1fr; }
+    .transform-cards { grid-template-columns: 1fr; }
+    .benefits-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    nav { padding: 1rem; }
+    .container { padding: 0 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">ds<span>Dent</span></a>
+  <ul class="nav-links">
+    <li><a href="#over-ons">Over ons</a></li>
+    <li><a href="#behandelingen">Behandelingen</a></li>
+    <li><a href="#ervaringen">Ervaringen</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://progenda.be/calendars/dokter-sidjimoski-dejan-tandarts-gent" target="_blank" class="nav-cta">Afspraak maken</a></li>
+  </ul>
+  <button class="hamburger" onclick="document.getElementById('mobileMenu').classList.add('open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobileMenu" class="mobile-menu">
+  <button class="mobile-close" onclick="document.getElementById('mobileMenu').classList.remove('open')">×</button>
+  <a href="#over-ons" onclick="document.getElementById('mobileMenu').classList.remove('open')">Over ons</a>
+  <a href="#behandelingen" onclick="document.getElementById('mobileMenu').classList.remove('open')">Behandelingen</a>
+  <a href="#ervaringen" onclick="document.getElementById('mobileMenu').classList.remove('open')">Ervaringen</a>
+  <a href="#faq" onclick="document.getElementById('mobileMenu').classList.remove('open')">FAQ</a>
+  <a href="#contact" onclick="document.getElementById('mobileMenu').classList.remove('open')">Contact</a>
+  <a href="https://progenda.be/calendars/dokter-sidjimoski-dejan-tandarts-gent" target="_blank" style="color: var(--teal);">Afspraak maken →</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-left reveal">
+        <div class="hero-eyebrow">Tandartspraktijk Gent</div>
+        <h1 class="hero-title">Uw betrouwbare tandarts in Gent voor een gezonde,&nbsp;<em>stralende glimlach</em></h1>
+        <p class="hero-sub">Bij DS Dent staat uw comfort en vertrouwen centraal. Wij combineren warme persoonlijke zorg met de nieuwste tandheelkundige technieken — voor resultaten waar u trots op mag zijn.</p>
+        <div class="hero-buttons">
+          <a href="https://progenda.be/calendars/dokter-sidjimoski-dejan-tandarts-gent" target="_blank" class="btn-primary btn-glow">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Maak een afspraak
+          </a>
+          <a href="#contact" class="btn-secondary">
+            Contacteer ons
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal reveal-delay-2">
+        <div class="float-card float-card-1">
+          <div class="float-rating"><span class="stars">★★★★★</span></div>
+          <div class="float-label">5★ Patiënttevredenheid</div>
+        </div>
+        <div class="hero-card-main">
+          <div class="hero-badge">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Gecertificeerde Tandartspraktijk
+          </div>
+          <ul class="trust-list">
+            <li>
+              <div class="trust-check">✓</div>
+              <span>Persoonlijke zorg — u bent meer dan een patiënt</span>
+            </li>
+            <li>
+              <div class="trust-check">✓</div>
+              <span>Moderne technieken voor optimaal comfort</span>
+            </li>
+            <li>
+              <div class="trust-check">✓</div>
+              <span>Angstvrije behandeling in een warme omgeving</span>
+            </li>
+            <li>
+              <div class="trust-check">✓</div>
+              <span>Volledige mondzorg voor het hele gezin</span>
+            </li>
+          </ul>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-num">+5000</span>
+              <span class="stat-label">tevreden patiënten</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">10+</span>
+              <span class="stat-label">jaar expertise</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">5★</span>
+              <span class="stat-label">Google rating</span>
+            </div>
+          </div>
+        </div>
+        <div class="float-card float-card-2">
+          <div class="float-num">34</div>
+          <div class="float-label">Google recensies</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OVER ONS -->
+<section id="over-ons">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image-wrap reveal">
+        <div class="about-image-block">
+          <div class="clinic-icon-wrap">
+            <svg class="clinic-icon" viewBox="0 0 80 80" fill="none" stroke="rgba(126,201,195,0.6)" stroke-width="1.5">
+              <path d="M40 10 C28 10, 20 20, 20 30 C20 50, 40 65, 40 65 C40 65, 60 50, 60 30 C60 20, 52 10, 40 10Z"/>
+              <path d="M32 35 L38 41 L48 28" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="about-accent">
+          <strong>10+</strong>
+          jaar ervaring in Gent
+        </div>
+      </div>
+
+      <div class="about-content reveal reveal-delay-2">
+        <div class="section-tag">Over ons</div>
+        <h2 class="section-title">Een tandartspraktijk waar u zich <em>thuis voelt</em></h2>
+        <p class="section-subtitle">Bij DS Dent in Gent geloven we dat uitstekende mondzorg begint bij vertrouwen. Ons team combineert hoogwaardige tandheelkunde met een warme, familiale aanpak — zodat elke patiënt zich welkom en op zijn gemak voelt.</p>
+
+        <div class="values-list">
+          <div class="value-item">
+            <div class="value-icon">♡</div>
+            <div>
+              <div class="value-title">Persoonlijke aanpak</div>
+              <div class="value-desc">Elk behandelplan is volledig afgestemd op uw noden. Wij nemen de tijd om naar u te luisteren.</div>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">◎</div>
+            <div>
+              <div class="value-title">Moderne apparatuur</div>
+              <div class="value-desc">Wij werken met de nieuwste tandheelkundige technologie voor nauwkeurige, comfortabele behandelingen.</div>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">✦</div>
+            <div>
+              <div class="value-title">Warme familiale praktijk</div>
+              <div class="value-desc">Van kinderen tot volwassenen — bij DS Dent is iedereen welkom. Wij zijn uw tandarts voor het hele gezin.</div>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">◈</div>
+            <div>
+              <div class="value-title">Focus op comfort</div>
+              <div class="value-desc">Angst voor de tandarts? Ons team is gespecialiseerd in angstvrije behandelingen met maximale zorg.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="container">
+    <div class="team-header reveal">
+      <div class="section-tag">Ons Team</div>
+      <h2 class="section-title">Uw zorg in <em>deskundige handen</em></h2>
+      <p class="section-subtitle">Een hecht team van gepassioneerde professionals, klaar om u de beste mondzorg te bieden.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal reveal-delay-1">
+        <div class="team-avatar">DS</div>
+        <div class="team-name">Dr. Dejan Sidjimoski</div>
+        <div class="team-role">Tandarts — Oprichter</div>
+        <p class="team-desc">Specialist in algemene tandheelkunde en orthodontie. Bekend om zijn rustige, geruststellende aanpak en uitmuntende resultaten.</p>
+      </div>
+      <div class="team-card reveal reveal-delay-2">
+        <div class="team-avatar">FM</div>
+        <div class="team-name">Francisco Medeiros</div>
+        <div class="team-role">Tandarts</div>
+        <p class="team-desc">Gespecialiseerd in algemene tandheelkunde met een focus op preventie en patiëntcomfort. Vriendelijk en professioneel.</p>
+      </div>
+      <div class="team-card reveal reveal-delay-3">
+        <div class="team-avatar">AS</div>
+        <div class="team-name">Andrijana Sidjimoska</div>
+        <div class="team-role">Praktijkcoördinator</div>
+        <p class="team-desc">Zorgt ervoor dat uw bezoek vlekkeloos verloopt. Uw eerste aanspreekpunt voor afspraken en vragen.</p>
+      </div>
+      <div class="team-card reveal reveal-delay-4">
+        <div class="team-avatar">MD</div>
+        <div class="team-name">Manon Deschamps</div>
+        <div class="team-role">Tandartsassistente</div>
+        <p class="team-desc">Ondersteunt het team met warme aandacht voor elke patiënt. Maakt van elk bezoek een aangename ervaring.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEHANDELINGEN -->
+<section id="behandelingen">
+  <div class="container">
+    <div class="treatments-header reveal">
+      <div class="section-tag">Onze behandelingen</div>
+      <h2 class="section-title">Volledige mondzorg <em>onder één dak</em></h2>
+      <p class="section-subtitle">Van preventie tot esthetische ingrepen — wij bieden een breed scala aan tandheelkundige behandelingen voor de beste resultaten.</p>
+    </div>
+    <div class="treatments-grid">
+      <!-- Algemene -->
+      <div class="treatment-card reveal reveal-delay-1">
+        <div class="treatment-icon-wrap">
+          <svg class="t-icon" viewBox="0 0 24 24"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        </div>
+        <div class="treatment-title">Algemene tandheelkunde</div>
+        <p class="treatment-desc">Routinecontroles, vullingen, tandheelkundige behandelingen — alles voor een gezond gebit op lange termijn. Preventie staat centraal.</p>
+      </div>
+      <!-- Implantaten -->
+      <div class="treatment-card reveal reveal-delay-2">
+        <div class="treatment-icon-wrap">
+          <svg class="t-icon" viewBox="0 0 24 24"><path d="M12 3v18M9 6l3-3 3 3M8 12h8M9 18l3 3 3-3"/></svg>
+        </div>
+        <div class="treatment-title">Implantaten</div>
+        <p class="treatment-desc">Verlies een tand met vertrouwen — onze implantaten zien er natuurlijk uit en voelen zo aan. Duurzame oplossing voor een volmaakte glimlach.</p>
+      </div>
+      <!-- Orthodontie -->
+      <div class="treatment-card reveal reveal-delay-3">
+        <div class="treatment-icon-wrap">
+          <svg class="t-icon" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="6" rx="3"/><path d="M8 9V7a4 4 0 018 0v2M8 15v2a4 4 0 008 0v-2"/></svg>
+        </div>
+        <div class="treatment-title">Orthodontie</div>
+        <p class="treatment-desc">Bruggen, beugels en aligners voor een recht, stralend gebit. Voor kinderen én volwassenen op maat gemaakt.</p>
+      </div>
+      <!-- Esthetisch -->
+      <div class="treatment-card reveal reveal-delay-1">
+        <div class="treatment-icon-wrap">
+          <svg class="t-icon" viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg>
+        </div>
+        <div class="treatment-title">Esthetische tandheelkunde</div>
+        <p class="treatment-desc">Tanden bleken, facetten, composiet restauraties — wij verbeteren uw glimlach met oog voor detail en natuurlijke schoonheid.</p>
+      </div>
+      <!-- Reiniging -->
+      <div class="treatment-card reveal reveal-delay-2">
+        <div class="treatment-icon-wrap">
+          <svg class="t-icon" viewBox="0 0 24 24"><path d="M7 20h10M12 4v4M8 8l4-4 4 4M5 16c0-3.87 3.13-7 7-7s7 3.13 7 7"/></svg>
+        </div>
+        <div class="treatment-title">Gebitsreiniging</div>
+        <p class="treatment-desc">Professionele reiniging en tandsteen verwijdering voor een frisse adem en gezonde tandvlees. Ideaal als preventieve maatregel.</p>
+      </div>
+      <!-- Kronen -->
+      <div class="treatment-card reveal reveal-delay-3">
+        <div class="treatment-icon-wrap">
+          <svg class="t-icon" viewBox="0 0 24 24"><path d="M5 20h14l2-8-5 3-4-6-4 6-5-3 2 8z"/></svg>
+        </div>
+        <div class="treatment-title">Kronen &amp; bruggen</div>
+        <p class="treatment-desc">Hoogwaardige restauraties in keramiek of zirkonia — sterk, esthetisch en volledig afgestemd op uw eigen gebit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAAROM DS DENT -->
+<section id="waarom">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-content reveal">
+        <div class="section-tag">Waarom DS Dent</div>
+        <h2 class="section-title">Kwaliteitszorg die het <em>verschil maakt</em></h2>
+        <p class="section-subtitle">Wij staan voor meer dan tandheelkunde. Wij bieden een complete ervaring waarbij uw comfort, vertrouwen en gezondheid altijd op de eerste plaats komen.</p>
+
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <div class="benefit-check">✦</div>
+            <div class="benefit-title">Moderne apparatuur</div>
+            <div class="benefit-desc">De nieuwste digitale technologie voor precisie en comfort.</div>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-check">♡</div>
+            <div class="benefit-title">Persoonlijke aanpak</div>
+            <div class="benefit-desc">Elke patiënt verdient individuele aandacht en zorg.</div>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-check">◎</div>
+            <div class="benefit-title">Angstvrije behandelingen</div>
+            <div class="benefit-desc">Wij begeleiden u stap voor stap, zonder stress.</div>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-check">◈</div>
+            <div class="benefit-title">Flexibele afspraken</div>
+            <div class="benefit-desc">Eenvoudig online boeken op een moment dat u past.</div>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-check">★</div>
+            <div class="benefit-title">Ervaren team</div>
+            <div class="benefit-desc">Meer dan 10 jaar expertise en honderden tevreden patiënten.</div>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-check">◉</div>
+            <div class="benefit-title">Complete mondzorg</div>
+            <div class="benefit-desc">Van preventie tot implantologie — alles bij één adres.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-visual reveal reveal-delay-2">
+        <div style="font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--teal);margin-bottom:1.5rem;">Onze resultaten</div>
+        <div class="why-stat-row">
+          <div class="why-stat-num">98%</div>
+          <div class="why-stat-label">Patiënttevredenheid<br><span style="font-size:0.75rem;color:var(--white-40)">Gebaseerd op 34 Google reviews</span></div>
+          <div class="why-bar"><div class="why-bar-fill" style="--w: 98%"></div></div>
+        </div>
+        <div class="why-stat-row">
+          <div class="why-stat-num">5000+</div>
+          <div class="why-stat-label">Behandelde patiënten<br><span style="font-size:0.75rem;color:var(--white-40)">Vertrouwen van de Gentse gemeenschap</span></div>
+          <div class="why-bar"><div class="why-bar-fill" style="--w: 90%"></div></div>
+        </div>
+        <div class="why-stat-row">
+          <div class="why-stat-num">10+</div>
+          <div class="why-stat-label">Jaar in de praktijk<br><span style="font-size:0.75rem;color:var(--white-40)">Ervaring die u kunt vertrouwen</span></div>
+          <div class="why-bar"><div class="why-bar-fill" style="--w: 85%"></div></div>
+        </div>
+        <div class="why-stat-row">
+          <div class="why-stat-num">6</div>
+          <div class="why-stat-label">Tandheelkundige specialisaties<br><span style="font-size:0.75rem;color:var(--white-40)">Complete zorg onder één dak</span></div>
+          <div class="why-bar"><div class="why-bar-fill" style="--w: 100%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANGST VOOR DE TANDARTS -->
+<section id="angst">
+  <div class="container">
+    <div class="angst-grid">
+      <div class="angst-content reveal">
+        <div class="section-tag">Angstvrij naar de tandarts</div>
+        <h2 class="section-title">Bang voor de tandarts? <em>Dat begrijpen wij.</em></h2>
+        <p class="section-subtitle">Tandartsangst is uiterst normaal. Bij DS Dent werken wij specifiek met patiënten die bezorgd of bang zijn, zodat elk bezoek zo aangenaam mogelijk verloopt.</p>
+
+        <div class="angst-steps">
+          <div class="angst-step">
+            <div class="step-num">1</div>
+            <div>
+              <div class="step-title">Open gesprek voor de behandeling</div>
+              <div class="step-desc">Wij nemen de tijd om te luisteren naar uw zorgen en leggen alles stap voor stap uit voordat we beginnen.</div>
+            </div>
+          </div>
+          <div class="angst-step">
+            <div class="step-num">2</div>
+            <div>
+              <div class="step-title">U bepaalt het tempo</div>
+              <div class="step-desc">Wij stoppen op uw verzoek. Uw comfort heeft altijd prioriteit. We werken in kleine, beheersbare stappen.</div>
+            </div>
+          </div>
+          <div class="angst-step">
+            <div class="step-num">3</div>
+            <div>
+              <div class="step-title">Pijnvrije technieken</div>
+              <div class="step-desc">Moderne pijnstillingstechnieken zorgen ervoor dat u niets of nauwelijks iets voelt tijdens de behandeling.</div>
+            </div>
+          </div>
+          <div class="angst-step">
+            <div class="step-num">4</div>
+            <div>
+              <div class="step-title">Warme nazorg</div>
+              <div class="step-desc">Na elke behandeling checken wij hoe het met u gaat en staan wij klaar voor eventuele vragen.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="angst-visual reveal reveal-delay-2">
+        <div class="angst-quote">
+          Ik had altijd echt veel angst voor de tandarts, maar bij deze praktijk is dat helemaal veranderd. Vanaf het eerste moment stellen ze je op je gemak.
+        </div>
+        <div class="angst-author">— Pakize S., Google recensie ★★★★★</div>
+        <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--white-08); text-align: left;">
+          <div style="font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal);margin-bottom:1rem;">Onze belofte aan u</div>
+          <div style="display:flex;flex-direction:column;gap:0.75rem;">
+            <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.88rem;color:var(--white-70);">
+              <div style="width:20px;height:20px;background:rgba(126,201,195,0.15);border:1px solid var(--teal-border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.65rem;color:var(--teal);flex-shrink:0;">✓</div>
+              Geen haast, geen druk
+            </div>
+            <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.88rem;color:var(--white-70);">
+              <div style="width:20px;height:20px;background:rgba(126,201,195,0.15);border:1px solid var(--teal-border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.65rem;color:var(--teal);flex-shrink:0;">✓</div>
+              Altijd volledige uitleg
+            </div>
+            <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.88rem;color:var(--white-70);">
+              <div style="width:20px;height:20px;background:rgba(126,201,195,0.15);border:1px solid var(--teal-border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.65rem;color:var(--teal);flex-shrink:0;">✓</div>
+              Pijnstilling op maat
+            </div>
+            <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.88rem;color:var(--white-70);">
+              <div style="width:20px;height:20px;background:rgba(126,201,195,0.15);border:1px solid var(--teal-border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.65rem;color:var(--teal);flex-shrink:0;">✓</div>
+              Warme, rustige omgeving
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="ervaringen">
+  <div class="container">
+    <div class="testimonials-header reveal">
+      <div class="section-tag">Patiëntervaringen</div>
+      <h2 class="section-title">Wat onze patiënten <em>zeggen</em></h2>
+      <p class="section-subtitle">Echte ervaringen van patiënten uit Gent en omgeving. 34 vijfsterrenreviews op Google.</p>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-text">"Heel professioneel! Zeker aangeraden. De praktijk is modern en het team neemt altijd de tijd voor u."</p>
+        <div class="tc-author">
+          <div class="tc-avatar">MT</div>
+          <div>
+            <div class="tc-name">Maria Tomescu</div>
+            <div class="tc-meta">Local Guide · 2 maanden geleden</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-text">"Zeer bekwame tandarts en vriendelijk, legt alles goed uit en professioneel. Zou geen andere meer willen."</p>
+        <div class="tc-author">
+          <div class="tc-avatar">FV</div>
+          <div>
+            <div class="tc-name">Franky Verdegem</div>
+            <div class="tc-meta">10 maanden geleden</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-3">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-text">"Echt een aanrader! Alles wordt goed uitgelegd en je wordt gerustgesteld door Dejan. Als je een goede tandarts zoekt dan is er maar 1 adres!"</p>
+        <div class="tc-author">
+          <div class="tc-avatar">LA</div>
+          <div>
+            <div class="tc-name">Liz Noemi Acosta</div>
+            <div class="tc-meta">2 jaar geleden</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonials-grid" style="margin-top: 1.5rem;">
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-text">"Geweldig team, iedereen is vriendelijk en lacht. Ze werken professioneel en met veel enthousiasme. Ze luisteren naar je en leggen alles uit. Ik beveel ze van harte aan."</p>
+        <div class="tc-author">
+          <div class="tc-avatar">ЦИ</div>
+          <div>
+            <div class="tc-name">Цветанка Иванова</div>
+            <div class="tc-meta">Local Guide · 3 weken geleden</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-text">"Ik had altijd echt veel angst voor de tandarts, maar bij deze praktijk is dat helemaal veranderd. Ze nemen echt de tijd voor u en leggen alles rustig en duidelijk uit."</p>
+        <div class="tc-author">
+          <div class="tc-avatar">PS</div>
+          <div>
+            <div class="tc-name">Pakize Simova</div>
+            <div class="tc-meta">een maand geleden</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-3">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-text">"Dr. Dejan is erg zorgzaam, bekwaam en prettig in de omgang. Hij zorgt ervoor dat ik me op mijn gemak voel en ontspannen, zonder pijn. Ik kan hem van harte aanbevelen."</p>
+        <div class="tc-author">
+          <div class="tc-avatar">AR</div>
+          <div>
+            <div class="tc-name">Aleksandra Risteska</div>
+            <div class="tc-meta">5 jaar geleden</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="google-badge reveal" style="margin-top:3rem;">
+      <div class="google-g">G</div>
+      <div>
+        <div class="google-text">Google Reviews</div>
+        <div class="google-rating">5.0 ★★★★★ &nbsp;·&nbsp; 34 reviews</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOOR / NA -->
+<section id="transformatie">
+  <div class="container">
+    <div class="transform-header reveal">
+      <div class="section-tag">Uw glimlach transformatie</div>
+      <h2 class="section-title">Échte resultaten, <em>blijvende verandering</em></h2>
+      <p class="section-subtitle" style="margin: 0 auto;">Onze behandelingen leveren zichtbare, duurzame verbeteringen. Hier zijn enkele van de meest voorkomende transformaties bij onze patiënten.</p>
+    </div>
+    <div class="transform-cards">
+      <div class="transform-card reveal reveal-delay-1">
+        <div class="transform-visual">
+          <div class="before-side">
+            <div class="ba-icon">●</div>
+            <div class="ba-label" style="left: 50%; transform: translateX(-50%);">Voor</div>
+          </div>
+          <div class="ba-divider"></div>
+          <div class="after-side">
+            <div class="ba-icon-after" style="color: var(--teal-light);">●</div>
+            <div class="ba-label" style="right: 25%; transform: translateX(50%);">Na</div>
+          </div>
+        </div>
+        <div class="transform-info">
+          <div class="transform-title">Tanden bleken</div>
+          <div class="transform-sub">Professioneel bleekbehandeling voor een stralend wit gebit in slechts één sessie.</div>
+        </div>
+      </div>
+      <div class="transform-card reveal reveal-delay-2">
+        <div class="transform-visual">
+          <div class="before-side">
+            <div class="ba-icon">◆</div>
+            <div class="ba-label" style="left: 50%; transform: translateX(-50%);">Voor</div>
+          </div>
+          <div class="ba-divider"></div>
+          <div class="after-side">
+            <div class="ba-icon-after" style="color: var(--teal-light);">◆</div>
+            <div class="ba-label" style="right: 25%; transform: translateX(50%);">Na</div>
+          </div>
+        </div>
+        <div class="transform-info">
+          <div class="transform-title">Composiet facetten</div>
+          <div class="transform-sub">Esthetische restauraties die uw tanden een natuurlijke perfecte vorm geven.</div>
+        </div>
+      </div>
+      <div class="transform-card reveal reveal-delay-3">
+        <div class="transform-visual">
+          <div class="before-side">
+            <div class="ba-icon">▲</div>
+            <div class="ba-label" style="left: 50%; transform: translateX(-50%);">Voor</div>
+          </div>
+          <div class="ba-divider"></div>
+          <div class="after-side">
+            <div class="ba-icon-after" style="color: var(--teal-light);">▲</div>
+            <div class="ba-label" style="right: 25%; transform: translateX(50%);">Na</div>
+          </div>
+        </div>
+        <div class="transform-info">
+          <div class="transform-title">Orthodontie</div>
+          <div class="transform-sub">Rechte tanden voor een evenwichtige, zelfverzekerde glimlach.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BLOCK -->
+<section id="afspraak-cta">
+  <div class="container">
+    <div class="cta-wrap reveal">
+      <div class="section-tag" style="display:block;text-align:center;margin-bottom:1rem;">Klaar voor de eerste stap?</div>
+      <h2 class="cta-title">Boek vandaag nog uw afspraak<br>voor een <em>stralende glimlach</em></h2>
+      <p class="cta-sub">Online afspraken maken in minder dan 2 minuten. Kies uw moment en wij staan voor u klaar.</p>
+      <div class="cta-buttons">
+        <a href="https://progenda.be/calendars/dokter-sidjimoski-dejan-tandarts-gent" target="_blank" class="btn-primary btn-glow">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Maak een afspraak
+        </a>
+        <a href="tel:093356352" class="btn-secondary">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 12.19a19.79 19.79 0 01-3.07-8.7A2 2 0 011.9 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          09 335 63 52
+        </a>
+      </div>
+      <p style="margin-top:1.5rem;font-size:0.78rem;color:var(--white-40);">Ma – Vr 9:00 – 18:00 &nbsp;·&nbsp; Gent, Meerhem 2</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="faq-header reveal">
+      <div class="section-tag">Veelgestelde vragen</div>
+      <h2 class="section-title">Uw vragen <em>beantwoord</em></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <input type="checkbox" class="faq-toggle" id="faq1">
+        <label class="faq-label" for="faq1">
+          Hoe maak ik een afspraak bij DS Dent?
+          <div class="faq-icon">+</div>
+        </label>
+        <div class="faq-answer"><p>U kunt eenvoudig online een afspraak boeken via onze website of via de knop "Maak een afspraak". U kunt ook telefonisch contact opnemen op 09 335 63 52 of een e-mail sturen naar dsdent@outlook.com. Wij zijn bereikbaar van maandag tot vrijdag van 9:00 tot 18:00.</p></div>
+      </div>
+      <div class="faq-item">
+        <input type="checkbox" class="faq-toggle" id="faq2">
+        <label class="faq-label" for="faq2">
+          Wat doet u voor patiënten met tandartsangst?
+          <div class="faq-icon">+</div>
+        </label>
+        <div class="faq-answer"><p>Bij DS Dent begrijpen wij tandartsangst en behandelen wij dit met veel geduld. Wij leggen elke stap van de behandeling uit voordat we beginnen, passen het tempo aan uw comfort aan en gebruiken moderne pijnstillingstechnieken. U mag altijd een stop-teken geven en wij respecteren dat volledig.</p></div>
+      </div>
+      <div class="faq-item">
+        <input type="checkbox" class="faq-toggle" id="faq3">
+        <label class="faq-label" for="faq3">
+          Zijn uw behandelingen terugbetaalbaar via de mutualiteit?
+          <div class="faq-icon">+</div>
+        </label>
+        <div class="faq-answer"><p>Veel van onze behandelingen zijn (gedeeltelijk) terugbetaalbaar via uw ziekenfonds. Dit varieert naargelang de behandeling en uw verzekering. Tijdens uw consultatie informeren wij u altijd transparant over de kosten en de eventuele terugbetaling via RIZIV.</p></div>
+      </div>
+      <div class="faq-item">
+        <input type="checkbox" class="faq-toggle" id="faq4">
+        <label class="faq-label" for="faq4">
+          Behandelen jullie ook kinderen?
+          <div class="faq-icon">+</div>
+        </label>
+        <div class="faq-answer"><p>Absoluut! DS Dent is een familiale praktijk die patiënten van alle leeftijden verwelkomt. Wij zijn gespecialiseerd in het omgaan met kinderen en zorgen voor een prettige, angstvrije eerste tandartservaring die het fundament legt voor een leven lang goede mondgezondheid.</p></div>
+      </div>
+      <div class="faq-item">
+        <input type="checkbox" class="faq-toggle" id="faq5">
+        <label class="faq-label" for="faq5">
+          Hoe vaak moet ik naar de tandarts?
+          <div class="faq-icon">+</div>
+        </label>
+        <div class="faq-answer"><p>Wij raden aan minstens één tot twee keer per jaar een controlebezoek te plannen. Dit laat ons toe eventuele problemen vroeg te detecteren en uw mondgezondheid optimaal te onderhouden. Preventie is altijd goedkoper en aangenamer dan behandeling.</p></div>
+      </div>
+      <div class="faq-item">
+        <input type="checkbox" class="faq-toggle" id="faq6">
+        <label class="faq-label" for="faq6">
+          Wat is het verschil tussen een kroon en een facet?
+          <div class="faq-icon">+</div>
+        </label>
+        <div class="faq-answer"><p>Een kroon bedekt de volledige tand en wordt gebruikt bij ernstige beschadiging of na een wortelbehandeling. Een facet is een dun laagje keramiek of composiet dat op de voorzijde van de tand wordt aangebracht voor esthetische verbetering. Tijdens een consultatie bespreken wij welke oplossing het best bij uw situatie past.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:4rem;" class="reveal">
+      <div class="section-tag">Contacteer ons</div>
+      <h2 class="section-title">Vind ons in <em>Gent</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info-block reveal">
+        <div class="contact-detail">
+          <div class="contact-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="contact-detail-title">Adres</div>
+            <div class="contact-detail-body">Meerhem 2<br>9000 Gent, België</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 12.19a19.79 19.79 0 01-3.07-8.7A2 2 0 011.9 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="contact-detail-title">Telefoon</div>
+            <div class="contact-detail-body"><a href="tel:093356352">09 335 63 52</a></div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="contact-detail-title">E-mail</div>
+            <div class="contact-detail-body"><a href="mailto:dsdent@outlook.com">dsdent@outlook.com</a></div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+          </div>
+          <div>
+            <div class="contact-detail-title">Openingsuren</div>
+            <div class="contact-detail-body">
+              <table class="hours-table">
+                <tr><td>Ma – Vr</td><td>9:00 – 18:00</td></tr>
+                <tr><td>Zaterdag</td><td style="color:var(--white-40)">Gesloten</td></tr>
+                <tr><td>Zondag</td><td style="color:var(--white-40)">Gesloten</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://maps.google.com/?q=Meerhem+2+9000+Gent" target="_blank" class="map-placeholder">
+          <div class="map-placeholder-text">
+            <span class="map-icon">📍</span>
+            <div class="map-label">Meerhem 2, 9000 Gent</div>
+            <div class="map-link">Bekijk op Google Maps →</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="contact-form reveal reveal-delay-2">
+        <div class="form-title">Stuur ons een bericht</div>
+        <div class="form-subtitle">Vul het formulier in en wij nemen zo snel mogelijk contact met u op.</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Naam</label>
+            <input type="text" placeholder="Uw volledige naam">
+          </div>
+          <div class="form-group">
+            <label>E-mail</label>
+            <input type="email" placeholder="uw@email.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Telefoon</label>
+          <input type="tel" placeholder="+32 ...">
+        </div>
+        <div class="form-group">
+          <label>Bericht</label>
+          <textarea placeholder="Uw vraag of opmerking..."></textarea>
+        </div>
+        <button class="btn-submit" type="button">Bericht versturen →</button>
+        <p style="font-size:0.75rem;color:var(--white-40);margin-top:1rem;text-align:center;">Of bel ons direct: <a href="tel:093356352" style="color:var(--teal);text-decoration:none;">09 335 63 52</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">ds<span>Dent</span></div>
+        <p class="footer-tagline">Uw betrouwbare tandartspraktijk in Gent. Moderne tandheelkunde met een warme, persoonlijke aanpak voor het hele gezin.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" aria-label="Facebook">f</a>
+          <a href="#" class="social-btn" aria-label="Instagram">ig</a>
+          <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigatie</div>
+        <ul class="footer-links">
+          <li><a href="#over-ons">Over ons</a></li>
+          <li><a href="#team">Ons team</a></li>
+          <li><a href="#behandelingen">Behandelingen</a></li>
+          <li><a href="#ervaringen">Patiëntervaringen</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Behandelingen</div>
+        <ul class="footer-links">
+          <li><a href="#behandelingen">Algemene tandheelkunde</a></li>
+          <li><a href="#behandelingen">Implantaten</a></li>
+          <li><a href="#behandelingen">Orthodontie</a></li>
+          <li><a href="#behandelingen">Esthetische tandheelkunde</a></li>
+          <li><a href="#behandelingen">Gebitsreiniging</a></li>
+          <li><a href="#behandelingen">Kronen &amp; bruggen</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="#">Meerhem 2, 9000 Gent</a></li>
+          <li><a href="tel:093356352">09 335 63 52</a></li>
+          <li><a href="mailto:dsdent@outlook.com">dsdent@outlook.com</a></li>
+          <li><a href="https://progenda.be/calendars/dokter-sidjimoski-dejan-tandarts-gent" target="_blank" style="color:var(--teal)">Afspraak online boeken →</a></li>
+        </ul>
+        <div style="margin-top:1.5rem;padding:0.875rem;background:rgba(126,201,195,0.08);border:1px solid var(--teal-border);border-radius:10px;">
+          <div style="font-size:0.7rem;color:var(--teal);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem;">Openingsuren</div>
+          <div style="font-size:0.82rem;color:var(--white-70);">Ma – Vr: 9:00 – 18:00</div>
+          <div style="font-size:0.78rem;color:var(--white-40);">Za – Zo: Gesloten</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 DS Dent · Tandartspraktijk Gent · Meerhem 2, 9000 Gent</div>
+      <div class="footer-trust">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Gecertificeerde tandartspraktijk · RIZIV erkend
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- BOOKING FLOAT -->
+<a href="https://progenda.be/calendars/dokter-sidjimoski-dejan-tandarts-gent" target="_blank" class="float-book" aria-label="Afspraak maken">
+  <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+  Afspraak maken
+</a>
+
+<script>
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Bar animations
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const fills = e.target.querySelectorAll('.why-bar-fill');
+        fills.forEach(f => {
+          f.style.animation = 'none';
+          f.offsetHeight;
+          f.style.animation = 'growBar 1.8s ease-out forwards';
+        });
+        barObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  const whyVisual = document.querySelector('.why-visual');
+  if (whyVisual) barObserver.observe(whyVisual);
+
+  // Form submit mock
+  document.querySelector('.btn-submit')?.addEventListener('click', function() {
+    this.textContent = 'Bericht verstuurd ✓';
+    this.style.background = '#0F6E56';
+    this.style.color = 'white';
+    setTimeout(() => {
+      this.textContent = 'Bericht versturen →';
+      this.style.background = '';
+      this.style.color = '';
+    }, 3000);
+  });
+</script>
+</body>
+</html>
